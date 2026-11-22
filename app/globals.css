@@ -99,8 +99,9 @@ button { color: inherit; }
 .hero-caption { position: absolute; z-index: 3; bottom: 1.75rem; left: 7.1%; right: 7.1%; display: flex; justify-content: space-between; color: rgba(255,255,255,.69); font-size: 0.5625rem; letter-spacing: .13em; text-transform: uppercase; }
 .hero-scroll { position: absolute; z-index: 4; right: 4.2%; bottom: 6.5625rem; display: flex; flex-direction: column; align-items: center; gap: 0.6875rem; font-size: 0.5rem; letter-spacing: .18em; writing-mode: vertical-rl; color: rgba(255,255,255,.76); }
 .hero-swiper .swiper-pagination { left: 7.1% !important; bottom: 1.6875rem !important; width: fit-content !important; display: flex; gap: 0.3125rem; }
-.hero-swiper .swiper-pagination-bullet { position: relative; height: 0.125rem; width: clamp(2.1rem, 3.4vw, 3.25rem); border-radius: 0; opacity: 1; overflow: hidden; background: rgba(255,255,255,.38); }
+.hero-swiper .swiper-pagination-bullet { position: relative; height: 0.125rem; width: clamp(3.36rem, 5.44vw, 5.2rem); border-radius: 0; opacity: 1; overflow: hidden; background: rgba(255,255,255,.38); }
 .hero-swiper .swiper-pagination-bullet::after { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left center; }
+.hero-swiper .swiper-pagination-bullet.is-complete::after { transform: scaleX(1); }
 .hero-swiper .swiper-pagination-bullet-active::after { animation: heroPaginationFill 5s linear forwards; }
 @keyframes heroPaginationFill { to { transform: scaleX(1); } }
 .section-pad { padding: 6.875rem 11.5%; }
