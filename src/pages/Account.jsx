@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Mountain, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { slides } from '../data/siteData'
