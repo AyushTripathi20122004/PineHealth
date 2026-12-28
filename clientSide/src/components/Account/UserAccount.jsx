@@ -6,18 +6,16 @@ import { AppContext } from '../../context/AppContext'
 
 const UserAccount = ({ userDetails, isLoggedIn, setIsLoggedIn, Totalbookings }) => {
     const navigate = useNavigate()
-    const {setUserDetails}= useContext(AppContext)
-    
+    const { setUserDetails } = useContext(AppContext)
+
     const userImageInput = useRef(null)
 
     const handleLogout = async () => {
         try {
-            const response = await axios.post(`${import.meta.env.VITE_SERVER_URL}/api/auth/user/logout`,{}, { withCredentials: true })
-            if (response.status === 200) {
-                navigate("/")
-                setIsLoggedIn(false)
-                setUserDetails(null)
-            }
+            const response = await axios.post(`${import.meta.env.VITE_SERVER_URL}/api/auth/user/logout`, {}, { withCredentials: true })
+            navigate("/")
+            setIsLoggedIn(false)
+            setUserDetails(null)
         } catch (error) {
             console.error('Error logging out:', error)
         }
