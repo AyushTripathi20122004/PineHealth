@@ -1,9 +1,25 @@
 const dns = require('dns');
-// Set resolvers before loading the app, which may initiate MongoDB connection.
+
 dns.setServers(['1.1.1.1', '8.8.8.8', '8.8.4.4']);
 
-const app = require('../backend/src/app')
+require('dotenv').config();
 
-app.listen(3000,()=>{
-    console.log('server connected successfully');
-})
+const connectDb = require('../backend/src/db/db');
+const createAdmin = require('../backend/src/seed/createAdmin');
+const app = require('../backend/src/app');
+
+const startServer = async () => {
+    try {
+        await connectDb();
+        await createAdmin();
+
+        app.listen(3000, () => {
+            console.log('Server connected successfully');
+        });
+    } catch (error) {
+        console.error('Server startup failed:', error);
+        process.exit(1);
+    }
+};
+
+startServer();

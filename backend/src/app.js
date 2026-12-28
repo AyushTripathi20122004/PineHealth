@@ -1,16 +1,12 @@
 require('dotenv').config()
 const express = require('express')
-const connectDb = require('../src/db/db')
 const authRoute = require('../src/routes/auth.routes')
 const bookingRoute = require('../src/routes/booking.route')
 const adminRoute = require('../src/routes/admin.routes')
 const userRoute = require('../src/routes/user.routes')
-const createAdmin = require('./seed/createAdmin')
 const cors = require('cors')
 const cookieParser = require('cookie-parser')
 
-createAdmin();
-connectDb();
 const app = express();
 
 app.use(cors({
