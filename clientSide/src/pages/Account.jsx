@@ -33,7 +33,7 @@ export default function Account() {
         const handleLogin = async () => {
             try {
                 const response = await axios.get(
-                    'http://localhost:3000/api/auth/user/details',
+                    `${import.meta.env.VITE_SERVER_URL}/api/auth/user/details`,
                     { withCredentials: true }
                 )
                 setIsLoggedIn(true)
