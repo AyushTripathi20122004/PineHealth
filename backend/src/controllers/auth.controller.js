@@ -116,6 +116,7 @@ const logoutUser = async (req, res) => {
 const getUserDetails = async (req, res) => {
     try {
         const userData = req.user;
+        
         res.status(200).json({
             message: 'User details fetched successfully',
             data: userData

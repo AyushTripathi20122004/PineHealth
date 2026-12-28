@@ -12,9 +12,12 @@ const AppContextProvider = ({ children }) => {
         try {
             const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/api/auth/user/details`, { withCredentials: true })
             setUserDetails(response.data.data)
+
             return response.data.data
         } catch (error) {
             console.error('Failed to fetch user details:', error)
+            setUserDetails(null)
+            return null
         }
     }
 

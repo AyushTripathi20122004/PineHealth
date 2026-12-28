@@ -9,14 +9,14 @@ export default function SignIn() {
 	const navigate = useNavigate()
 	const [notice, setNotice] = useState('')
 	const [isLoading, setIsLoading] = useState(false)
-	const {fetchUserDetails} = useContext(AppContext)
+	const { fetchUserDetails } = useContext(AppContext)
 
 
 	const handleSubmit = async (event) => {
 		event.preventDefault()
 		setIsLoading(true)
 		setNotice('')
-		
+
 		console.log('API URL:', import.meta.env.VITE_SERVER_URL)
 
 		try {
@@ -37,13 +37,13 @@ export default function SignIn() {
 			)
 
 			const user = await fetchUserDetails()
-			console.log(user)
-			
-			if (user.role === 'admin') {
-				navigate('/admin')
-			} else {
-				navigate('/account')
+
+			if (!user) {
+				setNotice('Login successful, but user details could not be fetched.')
+				return
 			}
+
+			navigate(user.role === 'admin' ? '/admin' : '/account')
 
 
 			setNotice(response.data.message || 'Account login successfully!')
