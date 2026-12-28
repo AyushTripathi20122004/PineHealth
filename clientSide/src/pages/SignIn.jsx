@@ -16,6 +16,8 @@ export default function SignIn() {
 		event.preventDefault()
 		setIsLoading(true)
 		setNotice('')
+		
+		console.log('API URL:', import.meta.env.VITE_SERVER_URL)
 
 		try {
 			const formData = new FormData(event.target)
