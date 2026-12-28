@@ -26,6 +26,7 @@ const AppContextProvider = ({ children }) => {
     // fetch cottages
     const [cottages, setCottages] = useState(null)
     useEffect(() => {
+        fetchUserDetails()
         const fetchCottages = async () => {
             try {
                 const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/api/admin/Cottages`, { withCredentials: true })
@@ -35,7 +36,7 @@ const AppContextProvider = ({ children }) => {
             }
         }
         fetchCottages()
-        fetchUserDetails()
+
     }, [])
 
 
