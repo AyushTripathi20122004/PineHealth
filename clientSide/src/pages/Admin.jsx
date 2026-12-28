@@ -12,7 +12,7 @@ import { useContext, useEffect, useState } from 'react'
 import Cottages from './Cottages'
 import AdminCottages from '../components/admin/AdminCottages'
 import { AppContext } from '../context/AppContext'
-import AdminSideBar from '../components/admin/adminSideBar'
+import AdminSideBar from '../components/admin/AdminSideBar'
 import Orders from '../components/Order/Orders'
 
 export default function Admin() {
