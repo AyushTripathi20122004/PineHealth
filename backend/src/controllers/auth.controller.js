@@ -34,7 +34,13 @@ const registerUser = async (req, res) => {
         { expiresIn: '7d' }
     )
 
-    res.cookie('token', token)
+    res.cookie('token', token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'none',
+        path: '/',
+        maxAge: 7 * 24 * 60 * 60 * 1000
+    });
 
     res.status(201).json({
         message: 'User registered successfully',
@@ -80,7 +86,13 @@ const loginUser = async (req, res) => {
         { expiresIn: '7d' }
     )
 
-    res.cookie('token', token)
+    res.cookie('token', token, {
+        httpOnly: true,
+        secure: true,
+        sameSite: 'none',
+        path: '/',
+        maxAge: 7 * 24 * 60 * 60 * 1000
+    });
 
     if (user.role == 'admin') {
         return res.status(200).json({
@@ -90,7 +102,7 @@ const loginUser = async (req, res) => {
                 AdminName: user.userName,
                 email: user.email,
                 mobileNumber: user.mobileNumber,
-                role:user.role
+                role: user.role
             }
         })
     }
@@ -116,7 +128,7 @@ const logoutUser = async (req, res) => {
 const getUserDetails = async (req, res) => {
     try {
         const userData = req.user;
-        
+
         res.status(200).json({
             message: 'User details fetched successfully',
             data: userData
