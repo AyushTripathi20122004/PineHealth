@@ -14,7 +14,7 @@ connectDb();
 const app = express();
 
 app.use(cors({
-    origin:'https://pinehealth-1.onrender.com',
+    origin: process.env.FRONTEND_URL,
     credentials: true
 }));
 
