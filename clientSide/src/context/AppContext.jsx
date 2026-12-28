@@ -11,9 +11,9 @@ const AppContextProvider = ({ children }) => {
     const fetchUserDetails = async () => {
         try {
             const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/api/auth/user/details`, { withCredentials: true })
-            setUserDetails(response.data.data)
+            setUserDetails(response?.data?.data)
 
-            return response.data.data
+            return response?.data?.data
         } catch (error) {
             console.error('Failed to fetch user details:', error)
             setUserDetails(null)
@@ -27,7 +27,7 @@ const AppContextProvider = ({ children }) => {
         const fetchCottages = async () => {
             try {
                 const response = await axios.get(`${import.meta.env.VITE_SERVER_URL}/api/admin/Cottages`, { withCredentials: true })
-                setCottages(response.data.cottages);
+                setCottages(response?.data?.cottages);
             } catch (error) {
                 console.error('Failed to fetch cottages:', error)
             }
