@@ -152,9 +152,6 @@ export default function SignIn() {
 							'Create an account'
 						</Link>
 					</p>
-					<p className="prototype-note">
-						Authentication is a preview only. Connect an auth provider to enable account access.
-					</p>
 				</section>
 			</main>
 			<Footer />

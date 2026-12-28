@@ -141,9 +141,6 @@ export default function SignUp() {
                             'sign in to your account'
                         </Link>
                     </p>
-                    <p className="prototype-note">
-                        Authentication is a preview only. Connect an auth provider to enable account access.
-                    </p>
                 </section>
             </main>
             <Footer />
